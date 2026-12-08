@@ -30,6 +30,8 @@ libpcre2-dev
 libspeex-dev
 libspeexdsp-dev
 libldns-dev
+libminiupnpc-dev
+libnatpmp-dev
 libedit-dev
 libtiff-dev
 libpng-dev

@@ -3,15 +3,15 @@ on:
   # Run manually only
   workflow_dispatch: {}
 env:
-  FREESWITCH_REF: v1.11.3-sytel.1
+  FREESWITCH_REF: v1.11.4-sytel
   # Sytel build iteration for this FREESWITCH_REF; bump when cutting a new
   # release of the same upstream version. Marks artifacts as Sytel builds
   # (Debian downstream-revision style: <upstream>-sytel.<n>).
-  SYTEL_REV: sytel.1
+  SYTEL_REV: sytel.0
   # sofia-sip and spandsp have no generally-available Debian packages; the
   # Debian build compiles them from source and bundles them in the archive.
-  # FreeSWITCH v1.11.3 configure.ac requires sofia-sip-ua >= 1.13.18, spandsp >= 3.1.1
-  SOFIA_SIP_REF: v1.13.18
+  # FreeSWITCH v1.11.4 configure.ac requires sofia-sip-ua >= 1.13.19, spandsp >= 3.1.1
+  SOFIA_SIP_REF: v1.13.19
   SPANDSP_REF: v3.1.1
   # libks (SignalWire "kitchen sink") is required by FreeSWITCH configure for
   # endpoints/mod_verto: pkg-config libks2 >= 2.0.11. Built from source (CMake)
@@ -118,11 +118,11 @@ jobs:
       - name: Package
         env:
           # Upstream base version only. The FreeSWITCH ref is the Sytel tag
-          # (v1.11.3-sytel.1), but the Debian downstream revision is appended
+          # (v1.11.4-sytel.1), but the Debian downstream revision is appended
           # separately by package.sh via SYTEL_REV, so FS_VERSION must stay the
           # bare upstream version to yield <upstream>-sytel.<n> exactly once
-          # (1.11.3-sytel.1), not a doubled 1.11.3-sytel.1-sytel.1.
-          FS_VERSION: v1.11.3
+          # (1.11.4-sytel.1), not a doubled 1.11.4-sytel.1-sytel.1.
+          FS_VERSION: v1.11.4
           SYTEL_REV: ${{ env.SYTEL_REV }}
         run: sh fs-build/linux/package.sh ${{ matrix.configuration }} "$PWD/out"
       - name: FreeSWITCH Artifacts
